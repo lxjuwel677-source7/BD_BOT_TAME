@@ -1,13 +1,12 @@
 <!-- ═══════════════ NEW VIDEO: HOW TO CREATE & RUN MESSENGER BOT ═══════════════ -->
-<p align="center">
+nter">
   <a href="https://youtu.be/kNHDYw8GoQg">
     <img src="assets/bot-create-thumbnail.png" alt="কিভাবে Messenger Bot বানাবেন ও রান দিবেন? GitHub + Railway + Facebook" width="100%"/>
   </a>
 </p>
 
-<p align="center"><b>▶️ ছবিতে ক্লিক করে YouTube টিউটোরিয়াল দেখুন — কিভাবে Messenger Bot বানাবেন ও রান দিবেন</b><br/>Click the image above to watch the step-by-step tutorial on YouTube.</p>
-
-<p align="center">
+<p align="center"><b>▶️ ছবিতে ক্লিক করে YouTube টিউটোরিয়াল দেখুন — কিভাবে Messenger Bot বানাবেন ও রান দিবেন</b><br/>Click the image above to watch the step tutorial on YouTube.</p
+<p alignjehebter">
   <a href="https://www.youtube.com/@BdBotTame"><img alt="BD Bot Team YouTube Channel" src="https://img.shields.io/badge/YouTube-BD_Bot_Team-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>
 
