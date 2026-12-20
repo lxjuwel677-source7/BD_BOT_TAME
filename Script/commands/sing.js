@@ -1,36 +1,45 @@
-// sing — গান সার্চ করে পুরো গানটা সরাসরি অডিও (mp3/m4a) হিসেবে পাঠায়
+// sing — কমান্ড দিলেই সরাসরি পুরো গানটা MP3 অডিও হিসেবে পাঠায় (কোনো তালিকা/সিলেক্ট নেই)
 // credits: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
 // শুধু এই ফাইলটা Script/commands/sing.js-এ বসালেই হবে — FCA/adapter-এ কিছু বদলাতে হবে না।
 //
-// স্পিডের জন্য:
-//  - ৩টা সার্চ API একসাথে চালিয়ে যেটা আগে উত্তর দেয় সেটাই নেয়
-//  - গান ডাউনলোড শেষ হওয়ার অপেক্ষা না করে স্ট্রিম আকারে সরাসরি Messenger-এ আপলোড করে
-//  - QUALITY 96kbps রাখা হয়েছে যাতে ২-৩ সেকেন্ডে যায়; ভালো কোয়ালিটি চাইলে
-//    "160kbps" বা "320kbps" করে দাও (তবে পাঠাতে একটু বেশি সময় লাগবে)
+// কীভাবে কাজ করে:
+//  - sing <গানের নাম> দিলেই সাথে সাথে সরাসরি গান যাবে, ৫টার তালিকা আসবে না
+//  - স্পিড মোড: 48kbps ছোট ফাইল, Saavn আগে, ধীর CDN হলে সাথে সাথে অন্য লিংক,
+//    একই গান আবার চাইলে মেমরি থেকে সাথে সাথে — লক্ষ্য ১-২ সেকেন্ড
+//  - দুটোই fail হলে JUWEL নিজের API দিয়ে পাঠায় (ওটা গান বানাতে একটু সময় নেয়)
+//  - সব API fail হলে "API ERROR — Please Call JUWEL BOSS" notice যাবে
 const https = require("https");
 
-const QUALITY = "96kbps"; // "96kbps" | "160kbps" | "320kbps"
+// ===== JUWEL নিজের Song API =====
+const JUWEL_API = "https://juwel-song-api-1.onrender.com/api/song";
+// ⚠️ তোমার API-র key এখানে বসাও (key ছাড়া API "ভুল key" error দেয়)
+//    অথবা হোস্টে JUWEL_SONG_API_KEY নামে env variable সেট করো
+const JUWEL_API_KEY = process.env.JUWEL_SONG_API_KEY || "";
 
-// স্পিড: একই গান আবার সার্চ করলে ক্যাশ থেকে সাথে সাথে আসবে
-const listCache = new Map(); // query -> { tracks, collage, time }
+// স্পিডের জন্য 48kbps: ফাইল অর্ধেক সাইজ (~1-1.5MB), তাই ১-২ সেকেন্ডে যায়
+// ভালো কোয়ালিটি চাইলে "96kbps" করে দাও (তবে একটু ধীর হবে)
+const QUALITY = "48kbps";
+
+// একই গান আবার চাইলে ক্যাশ থেকে সাথে সাথে যাবে
+const songCache = new Map(); // query -> { track, time }
+const audioCache = new Map(); // query -> { track, buffer, time } (গানটা মেমরিতে রাখা)
 const CACHE_TTL = 10 * 60 * 1000;
 
 module.exports.config = {
   name: "sing",
-  version: "3.3.0",
+  version: "4.1.0",
   aliases: ["music", "play"],
   hasPermssion: 0,
   credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
-  description: "গান সার্চ করে পুরো গান অডিও হিসেবে পাঠায়",
+  description: "কমান্ড দিলেই সরাসরি পুরো গান MP3 অডিও হিসেবে পাঠায়",
   category: "media",
   commandCategory: "media",
   usePrefix: true,
   prefix: true,
-  usages: "sing <গানের নাম> (তালিকা থেকে বাছো) | sing now <গানের নাম> (সরাসরি)",
+  usages: "sing <গানের নাম>",
   cooldowns: 5,
   countDown: 5,
 };
-
 
 // ---------- credit lock ----------
 // credits বদলালে কমান্ড কাজ করবে না
@@ -47,15 +56,29 @@ function creditBlock(api, event) {
 }
 
 // ---------- helpers ----------
-function getJson(url, timeoutMs = 8000) {
+function getJson(url, timeoutMs = 8000, headers = {}) {
   return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers: { "User-Agent": "Mozilla/5.0" } }, (res) => {
-      let data = "";
-      res.on("data", (c) => (data += c));
-      res.on("end", () => {
-        try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
-      });
-    });
+    const req = https.get(
+      url,
+      { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json", ...headers } },
+      (res) => {
+        let data = "";
+        res.on("data", (c) => (data += c));
+        res.on("end", () => {
+          let json = null;
+          try { json = JSON.parse(data); } catch (_) {}
+          if (res.statusCode !== 200) {
+            const msg = (json && (json.error || json.message)) || ("HTTP " + res.statusCode);
+            return reject(new Error(String(msg)));
+          }
+          if (!json) return reject(new Error("API JSON দেয়নি"));
+          if (json.error || json.success === false) {
+            return reject(new Error(String(json.error || json.message || "API error")));
+          }
+          resolve(json);
+        });
+      }
+    );
     req.setTimeout(timeoutMs, () => req.destroy(new Error("timeout")));
     req.on("error", reject);
   });
@@ -67,7 +90,99 @@ function decodeHtml(s) {
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 }
 
-function normalize(r) {
+function parseDuration(v) {
+  if (typeof v === "number") return v;
+  const parts = String(v || "").split(":").map(Number);
+  if (parts.length > 1 && parts.every((n) => !isNaN(n))) {
+    return parts.reduce((a, n) => a * 60 + n, 0);
+  }
+  return Number(v) || 0;
+}
+
+function fmtDuration(sec) {
+  if (!sec) return "";
+  const m = Math.floor(sec / 60);
+  const s = String(Math.floor(sec % 60)).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function extOf(url, fallback) {
+  const m = String(url || "").split("?")[0].match(/\.(mp3|m4a|aac|ogg|opus)$/i);
+  return m ? "." + m[1].toLowerCase() : fallback;
+}
+
+// ---------- YouTube-এ প্রথম ভিডিওটা খোঁজা (JUWEL API + YouTube API দুটোই ব্যবহার করে) ----------
+let diptoBase = null;
+async function getDiptoBase() {
+  if (!diptoBase) {
+    const json = await getJson(
+      "https://raw.githubusercontent.com/Mostakim0978/D1PT0/refs/heads/main/baseApiUrl.json"
+    );
+    diptoBase = json.api;
+  }
+  return diptoBase;
+}
+
+const ytFirstCache = new Map(); // query -> Promise<{id,title,artist,duration}>
+function getYouTubeFirst(query) {
+  const key = query.toLowerCase();
+  if (ytFirstCache.has(key)) return ytFirstCache.get(key);
+  const promise = (async () => {
+    // আগে yt-search (বটে আছেই, দ্রুত), না হলে dipto API
+    try {
+      const yts = require("yt-search");
+      const res = await Promise.race([
+        yts(query),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), 2800)),
+      ]);
+      const v = res.videos && res.videos[0];
+      if (v && v.videoId) {
+        return {
+          id: v.videoId,
+          title: v.title,
+          artist: (v.author && v.author.name) || "",
+          duration: v.seconds || parseDuration(v.timestamp),
+        };
+      }
+    } catch (_) {}
+    const base = await getDiptoBase();
+    const list = await getJson(`${base}/ytFullSearch?songName=${encodeURIComponent(query)}`, 15000);
+    if (!Array.isArray(list) || !list.length || !list[0].id) throw new Error("no results");
+    const first = list[0];
+    return {
+      id: first.id,
+      title: first.title,
+      artist: (first.channel && first.channel.name) || "",
+      duration: parseDuration(first.time),
+    };
+  })();
+  ytFirstCache.set(key, promise);
+  promise.catch(() => ytFirstCache.delete(key));
+  if (ytFirstCache.size > 50) ytFirstCache.delete(ytFirstCache.keys().next().value);
+  return promise;
+}
+
+// ---------- API 3 (backup): JUWEL নিজের Song API ----------
+// এই API গানের নাম নেয় না, YouTube ভিডিও ID নেয়: /api/song?id=<videoId>&key=<key>
+// reply: { author: "MR JUWEL", title: "...", download_url: "https://...mp3" }
+async function searchJuwel(query) {
+  if (!JUWEL_API_KEY) throw new Error("JUWEL API key বসানো নেই");
+  const video = await getYouTubeFirst(query);
+  const url = `${JUWEL_API}?id=${encodeURIComponent(video.id)}&key=${encodeURIComponent(JUWEL_API_KEY)}`;
+  const json = await getJson(url, 60000); // Render ঘুমিয়ে থাকলে + গান বানাতে সময় লাগতে পারে
+  const dl = json.download_url || json.downloadUrl || json.url || json.link;
+  if (!dl) throw new Error("JUWEL API গানের লিংক দেয়নি");
+  return [{
+    title: decodeHtml(json.title || video.title || query),
+    artist: video.artist || "",
+    duration: video.duration || 0,
+    url: dl,
+    ext: extOf(dl, ".mp3"),
+  }];
+}
+
+// ---------- API 1: Saavn (সবচেয়ে দ্রুত) ----------
+function normalizeSaavn(r) {
   const downloads = Array.isArray(r.downloadUrl) ? r.downloadUrl : [];
   const pick =
     downloads.find((d) => d.quality === QUALITY) ||
@@ -76,18 +191,21 @@ function normalize(r) {
   const url = pick && (pick.url || pick.link);
   // কিছু API ভুল/এনক্রিপ্টেড ডাউনলোড লিংক দেয় যেগুলো 404 হয় — সেগুলো বাদ
   if (!url || !/aac\.saavncdn\.com\/\d+\/[0-9a-f]{32}_/.test(url)) return null;
+  // একই গানের অন্য কোয়ালিটির লিংক — প্রথমটা ধীর হলে এগুলো দিয়ে চেষ্টা হবে
+  const altUrls = downloads
+    .map((d) => d.url || d.link)
+    .filter((u) => u && u !== url && /aac\.saavncdn\.com\/\d+\/[0-9a-f]{32}_/.test(u));
   const artist =
     (r.artists && Array.isArray(r.artists.primary)
       ? r.artists.primary.map((a) => a.name).join(", ")
       : r.primaryArtists || r.artist || "");
-  const images = Array.isArray(r.image) ? r.image : [];
-  const img = images.find((i) => i.quality === "500x500") || images[images.length - 1];
   return {
-    image: img ? img.url || img.link || null : null,
     title: decodeHtml(r.name || r.song || r.title || "Unknown"),
     artist: decodeHtml(artist),
-    duration: Number(r.duration) || 0, // সেকেন্ড
+    duration: Number(r.duration) || 0,
     url,
+    altUrls,
+    ext: ".m4a",
   };
 }
 
@@ -104,17 +222,14 @@ function score(title, query) {
 async function searchSaavn(query) {
   const q = encodeURIComponent(query);
   const apis = [
-    `https://saavn.sumit.co/api/search/songs?query=${q}&limit=5`,
+    `https://saavn.sumit.co/api/search/songs?query=${q}&limit=3`,
     `https://jiosaavn-api-privatecvc2.vercel.app/search/songs?query=${q}`,
   ];
   const results = await Promise.any(
     apis.map(async (url) => {
-      const json = await Promise.race([
-        getJson(url, 6000),
-        new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), 6000)),
-      ]);
+      const json = await getJson(url, 5000);
       const list = (json.data && json.data.results) || json.results || [];
-      const tracks = list.map(normalize).filter(Boolean);
+      const tracks = list.map(normalizeSaavn).filter(Boolean);
       if (!tracks.length) throw new Error("no results");
       return tracks;
     })
@@ -126,186 +241,22 @@ async function searchSaavn(query) {
     .map((x) => x.t);
 }
 
-
-// তালিকার জন্য YouTube সার্চ (views, channel, কতদিন আগের — সবসহ)
-async function searchYouTubeList(query) {
-  try {
-    const yts = require("yt-search");
-    const res = await Promise.race([
-      yts(query),
-      new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), 2800)),
-    ]);
-    const videos = (res.videos || []).slice(0, 5);
-    if (videos.length) {
-      return videos.map((v) => ({
-        ytId: v.videoId,
-        title: v.title,
-        artist: (v.author && v.author.name) || "",
-        duration: v.seconds || 0,
-        views: v.views || 0,
-        ago: v.ago || "",
-        image: v.thumbnail || v.image || null,
-        url: null,
-      }));
-    }
-  } catch (_) {}
-  // yt-search না থাকলে dipto API (views থাকবে না)
-  if (!diptoBase) {
-    const json = await getJson(
-      "https://raw.githubusercontent.com/Mostakim0978/D1PT0/refs/heads/main/baseApiUrl.json"
-    );
-    diptoBase = json.api;
-  }
-  const list = await getJson(`${diptoBase}/ytFullSearch?songName=${encodeURIComponent(query)}`, 15000);
-  if (!Array.isArray(list) || !list.length) throw new Error("no results");
-  return list.slice(0, 5).map((v) => ({
-    ytId: v.id,
-    title: v.title,
-    artist: (v.channel && v.channel.name) || "",
-    duration: String(v.time || "0:00").split(":").map(Number).reduce((a, n) => a * 60 + (n || 0), 0),
-    views: 0,
-    ago: "",
-    image: v.thumbnail || null,
-    url: null,
-  }));
-}
-
-function fmtViews(n) {
-  if (!n) return "";
-  if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B views";
-  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M views";
-  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K views";
-  return n + " views";
-}
-
-// ৫টা রেজাল্ট এক ছবিতে (থাম্বনেইল + টাইটেল + চ্যানেল + views), song কমান্ডের মতো
-async function makeCollage(tracks) {
-  const { createCanvas, loadImage, registerFont } = require("canvas");
-  const fs = require("fs");
-  const path = require("path");
-  try {
-    const fontPath = path.join(__dirname, "cache", "Play-Bold.ttf");
-    if (fs.existsSync(fontPath)) registerFont(fontPath, { family: "Play" });
-  } catch (_) {}
-  const W = 1000, ROW = 170, PAD = 18;
-  const H = tracks.length * ROW + PAD * 2;
-  const canvas = createCanvas(W, H);
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#0f0f0f";
-  ctx.fillRect(0, 0, W, H);
-
-  const wrap = (text, x, y, maxW, lineH, maxLines) => {
-    const words = String(text).split(/\s+/);
-    let line = "", lines = 0;
-    for (const w of words) {
-      const test = line ? line + " " + w : w;
-      if (ctx.measureText(test).width > maxW && line) {
-        ctx.fillText(line, x, y); y += lineH; lines++;
-        if (lines >= maxLines) return y;
-        line = w;
-      } else line = test;
-    }
-    if (line && lines < maxLines) { ctx.fillText(line, x, y); y += lineH; }
-    return y;
-  };
-
-  // সব থাম্বনেইল একসাথে ডাউনলোড (আগে একটার পর একটা হতো — এটাই ছিল সবচেয়ে ধীর অংশ)
-  const images = await Promise.all(
-    tracks.map(async (t) => {
-      if (!t.image) return null;
-      try {
-        const stream = await openStream(
-          String(t.image).replace(/hq720|maxresdefault|sddefault/, "mqdefault")
-        );
-        const chunks = [];
-        for await (const c of stream) chunks.push(c);
-        return await loadImage(Buffer.concat(chunks));
-      } catch (_) { return null; }
-    })
-  );
-  for (let i = 0; i < tracks.length; i++) {
-    const t = tracks[i];
-    const y = PAD + i * ROW;
-    // নম্বর
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 30px Play, sans-serif";
-    ctx.fillText(String(i + 1), PAD, y + 95);
-    // থাম্বনেইল
-    const tx = PAD + 45, tw = 260, th = 146;
-    try {
-      const img = images[i];
-      if (!img) throw new Error("no thumb");
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(tx, y + 6, tw, th, 14);
-      ctx.clip();
-      ctx.drawImage(img, tx, y + 6, tw, th);
-      ctx.restore();
-    } catch (_) {
-      ctx.fillStyle = "#222";
-      ctx.fillRect(tx, y + 6, tw, th);
-    }
-    // duration badge
-    if (t.duration) {
-      const label = fmtDuration(t.duration);
-      ctx.font = "bold 22px Play, sans-serif";
-      const bw = ctx.measureText(label).width + 16;
-      ctx.fillStyle = "rgba(0,0,0,0.8)";
-      ctx.beginPath();
-      ctx.roundRect(tx + tw - bw - 8, y + th - 34, bw, 30, 6);
-      ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.fillText(label, tx + tw - bw, y + th - 12);
-    }
-    // টাইটেল + চ্যানেল + views
-    const ix = tx + tw + 24, iw = W - ix - PAD;
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 27px Play, sans-serif";
-    let cy = wrap(t.title, ix, y + 42, iw, 34, 2);
-    ctx.fillStyle = "#aaaaaa";
-    ctx.font = "23px Play, sans-serif";
-    if (t.artist) cy = wrap(t.artist, ix, cy + 6, iw, 30, 1);
-    const meta = [fmtViews(t.views), t.ago].filter(Boolean).join("  •  ");
-    if (meta) ctx.fillText(meta, ix, cy + 4);
-  }
-  return canvas.toBuffer("image/jpeg", { quality: 0.85 });
-}
-
-// Saavn-এ না পেলে YouTube (বটে আগেই ব্যবহৃত dipto API) দিয়ে পুরো mp3
-let diptoBase = null;
+// ---------- API 2: YouTube (dipto API) ----------
 async function searchYouTube(query) {
-  if (!diptoBase) {
-    const json = await getJson(
-      "https://raw.githubusercontent.com/Mostakim0978/D1PT0/refs/heads/main/baseApiUrl.json"
-    );
-    diptoBase = json.api;
-  }
-  const list = await getJson(`${diptoBase}/ytFullSearch?songName=${encodeURIComponent(query)}`, 15000);
-  if (!Array.isArray(list) || !list.length) throw new Error("no results");
-  const first = list[0];
-  const dl = await getJson(`${diptoBase}/ytDl3?link=${first.id}&format=mp3`, 20000);
+  const [video, base] = await Promise.all([getYouTubeFirst(query), getDiptoBase()]);
+  const dl = await getJson(`${base}/ytDl3?link=${video.id}&format=mp3`, 20000);
   if (!dl.downloadLink) throw new Error("no download link");
-  const parts = String(first.time || "0:00").split(":").map(Number);
-  const duration = parts.reduce((acc, n) => acc * 60 + (n || 0), 0);
-  return [{ title: first.title, artist: (first.channel && first.channel.name) || "", duration, url: dl.downloadLink, image: first.thumbnail || null }];
+  return [{
+    title: video.title,
+    artist: video.artist,
+    duration: video.duration,
+    url: dl.downloadLink,
+    ext: ".mp3",
+  }];
 }
 
-async function searchSong(query) {
-  try {
-    return await searchSaavn(query);
-  } catch (_) {
-    return searchYouTube(query);
-  }
-}
-
-function fmtDuration(sec) {
-  if (!sec) return "";
-  const m = Math.floor(sec / 60);
-  const s = String(sec % 60).padStart(2, "0");
-  return `${m}:${s}`;
-}
-
-// ডাউনলোড না থামিয়ে সরাসরি স্ট্রিম আকারে পাঠানো (সবচেয়ে দ্রুত)
+// ---------- গান পাঠানো ----------
+// ডাউনলোড শেষের অপেক্ষা না করে স্ট্রিম আকারে সরাসরি পাঠানো (সবচেয়ে দ্রুত)
 function openStream(url, redirects = 0) {
   return new Promise((resolve, reject) => {
     const req = https.get(url, { headers: { "User-Agent": "Mozilla/5.0" } }, (res) => {
@@ -324,10 +275,123 @@ function openStream(url, redirects = 0) {
   });
 }
 
+// স্ট্রিম খুলে প্রথম ডেটা আসা পর্যন্ত অপেক্ষা — CDN ধীর হলে দ্রুত বাদ দিয়ে পরের লিংক ধরি
+function openStreamFast(url, firstByteTimeoutMs = 1500) {
+  return openStream(url).then(
+    (stream) =>
+      new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          stream.destroy();
+          reject(new Error("slow CDN"));
+        }, firstByteTimeoutMs);
+        stream.once("data", (chunk) => {
+          clearTimeout(timer);
+          stream.unshift(chunk);
+          resolve(stream);
+        });
+        stream.once("error", (e) => {
+          clearTimeout(timer);
+          reject(e);
+        });
+      })
+  );
+}
+
 async function sendSong(api, event, track) {
-  const stream = await openStream(track.url);
+  let stream = null;
+  let lastErr = null;
+  for (const url of [track.url, ...(track.altUrls || [])]) {
+    try {
+      stream = await openStreamFast(url);
+      break;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  if (!stream) throw lastErr || new Error("audio download failed");
   const safeName = track.title.replace(/[^\w\- ]+/g, "").trim().slice(0, 60) || "song";
-  stream.path = safeName + ".m4a";
+  stream.path = safeName + (track.ext || ".mp3");
+  const label = track.title + (track.artist ? " — " + track.artist : "");
+  const dur = fmtDuration(track.duration);
+  await new Promise((resolve, reject) => {
+    let done = false;
+    const ok = () => { if (!done) { done = true; resolve(); } };
+    const bad = (e) => { if (!done) { done = true; reject(e); } };
+    stream.on("error", bad);
+    api.sendMessage(
+      { body: "🎵 " + label + (dur ? "\n⏱ " + dur : ""), attachment: stream },
+      event.threadID,
+      (err) => (err ? bad(err) : ok()),
+      event.messageID
+    );
+  });
+}
+
+function react(api, emoji, messageID) {
+  try { api.setMessageReaction(emoji, messageID, () => {}); } catch (_) {}
+}
+
+// কয়েকটা API একসাথে চালিয়ে যেটা আগে গান দেয় সেটা পাঠায়;
+// পাঠানো গেলে track, সব fail হলে null
+async function trySources(api, event, sources) {
+  let pending = sources.map((p, i) => ({
+    i,
+    promise: p.then(
+      (tracks) => ({ i, tracks }),
+      (err) => ({ i, err })
+    ),
+  }));
+  while (pending.length) {
+    const winner = await Promise.race(pending.map((e) => e.promise));
+    pending = pending.filter((e) => e.i !== winner.i);
+    if (winner.err || !winner.tracks || !winner.tracks.length) continue;
+    for (const track of winner.tracks.slice(0, 3)) {
+      try {
+        await sendSong(api, event, track);
+        return track;
+      } catch (_) {
+        // এই লিংকটা fail — পরের গান / পরের API দিয়ে চেষ্টা চলবে
+      }
+    }
+  }
+  return null;
+}
+
+function finish(api, event, cacheKey, track) {
+  songCache.set(cacheKey, { track, time: Date.now() });
+  if (songCache.size > 50) songCache.delete(songCache.keys().next().value);
+  cacheAudioInBackground(cacheKey, track);
+  react(api, "✅", event.messageID);
+}
+
+// YouTube fallback-টা ১ সেকেন্ড পরে শুরু হয়, যাতে প্রথমে পুরো স্পিড Saavn-এ যায়
+function searchYouTubeDelayed(query) {
+  return new Promise((resolve) => setTimeout(resolve, 1000)).then(() => searchYouTube(query));
+}
+
+// গান পাঠানোর পর পেছনে অডিওটা মেমরিতে রেখে দিই — একই গান আবার চাইলে
+// সার্চ/ডাউনলোড ছাড়াই সাথে সাথে যাবে
+function cacheAudioInBackground(cacheKey, track) {
+  if (audioCache.has(cacheKey)) return;
+  (async () => {
+    const stream = await openStream(track.url);
+    const chunks = [];
+    let size = 0;
+    for await (const c of stream) {
+      size += c.length;
+      if (size > 4 * 1024 * 1024) return; // বড় ফাইল মেমরিতে রাখি না
+      chunks.push(c);
+    }
+    audioCache.set(cacheKey, { track, buffer: Buffer.concat(chunks), time: Date.now() });
+    if (audioCache.size > 15) audioCache.delete(audioCache.keys().next().value);
+  })().catch(() => {});
+}
+
+async function sendSongBuffer(api, event, track, buffer) {
+  const { Readable } = require("stream");
+  const stream = Readable.from(buffer);
+  const safeName = track.title.replace(/[^\w\- ]+/g, "").trim().slice(0, 60) || "song";
+  stream.path = safeName + (track.ext || ".mp3");
   const label = track.title + (track.artist ? " — " + track.artist : "");
   const dur = fmtDuration(track.duration);
   await new Promise((resolve, reject) => {
@@ -340,168 +404,74 @@ async function sendSong(api, event, track) {
   });
 }
 
-function react(api, emoji, messageID) {
-  try { api.setMessageReaction(emoji, messageID, () => {}); } catch (_) {}
-}
+// বট চালু হওয়ার সময় API গুলোকে একবার জাগিয়ে রাখি, যাতে প্রথম কমান্ডেই দ্রুত উত্তর আসে
+setTimeout(() => {
+  getJson("https://saavn.sumit.co/api/search/songs?query=a&limit=1", 8000).catch(() => {});
+  getDiptoBase().catch(() => {});
+  getJson(JUWEL_API, 30000).catch(() => {}); // Render-এর ঘুম ভাঙানো (key ছাড়া error দিলেও জেগে উঠবে)
+}, 100);
 
 // ---------- command ----------
 module.exports.run = async function ({ api, event, args }) {
   if (!creditOk()) return creditBlock(api, event);
-  let listMode = true; // ডিফল্ট: ফটোসহ তালিকা, নম্বর reply দিয়ে বাছো
+
+  // পুরনো অভ্যাসে sing now / sing list লিখলেও সরাসরি গানই যাবে
   const firstWord = (args[0] || "").toLowerCase();
-  if (firstWord === "list") {
-    args = args.slice(1);
-  } else if (["now", "fast", "direct"].includes(firstWord)) {
-    listMode = false; // sing now <নাম> → তালিকা ছাড়াই সরাসরি গান
-    args = args.slice(1);
-  }
+  if (["now", "fast", "direct", "list"].includes(firstWord)) args = args.slice(1);
+
   const query = args.join(" ").trim();
   if (!query) {
     return api.sendMessage(
-      "🎵 গানের নাম দাও।\nউদাহরণ: sing pal pal jeena\nসরাসরি গান পেতে: sing now pal pal jeena",
+      "🎵 গানের নাম দাও, সরাসরি গান পাঠিয়ে দেব।\nউদাহরণ: sing pal pal jeena",
       event.threadID,
       event.messageID
     );
   }
 
   react(api, "⏳", event.messageID); // সাথে সাথে রিঅ্যাকশন, যাতে বোঝা যায় কাজ চলছে
-  let tracks;
   const cacheKey = query.toLowerCase();
-  const cached = listMode ? listCache.get(cacheKey) : null;
-  try {
-    if (cached && Date.now() - cached.time < CACHE_TTL) {
-      tracks = cached.tracks;
-    } else {
-      tracks = listMode ? await searchYouTubeList(query) : await searchSong(query);
-    }
-  } catch (e) {
-    return api.sendMessage(
-      "❌ “" + query + "” গানটা পেলাম না। নামটা ঠিক করে আবার চেষ্টা করো।",
-      event.threadID,
-      event.messageID
-    );
-  }
 
-  if (!listMode) {
-    // একটা লিংক 404 হলে পরেরটা, শেষে YouTube — ব্যবহারকারীকে এরর দেখাই না
-    let lastErr = null;
-    for (const track of tracks.slice(0, 3)) {
-      try {
-        await sendSong(api, event, track);
-        react(api, "✅", event.messageID);
-        return;
-      } catch (e) { lastErr = e; }
-    }
+  // গানটা মেমরিতে থাকলে সার্চ/ডাউনলোড ছাড়াই সাথে সাথে পাঠাই
+  const cachedAudio = audioCache.get(cacheKey);
+  if (cachedAudio && Date.now() - cachedAudio.time < CACHE_TTL) {
     try {
-      const yt = await searchYouTube(query);
-      await sendSong(api, event, yt[0]);
+      await sendSongBuffer(api, event, cachedAudio.track, cachedAudio.buffer);
       react(api, "✅", event.messageID);
       return;
-    } catch (e) { lastErr = e; }
-    api.sendMessage("❌ গানটা পাঠাতে পারলাম না: " + String((lastErr && lastErr.message) || lastErr).slice(0, 120),
-      event.threadID, event.messageID);
-    return;
+    } catch (_) {
+      audioCache.delete(cacheKey);
+    }
   }
 
-  const shown = tracks.slice(0, 5);
-  const header =
-    "🎵 \"" + query + "\" এর রেজাল্ট\n\n" +
-    "📩 গান পেতে এই মেসেজে রিপ্লাই করে 1-" + shown.length + " নম্বর লিখুন\n" +
-    "⏰ ২ মিনিটের মধ্যে সিলেক্ট করুন\n" +
-    "━━━━━━━━━━━━━━\n👑 Credits: " + CREDITS;
-  const pushReply = (err, info) => {
-    if (err || !info) return;
-    // তালিকা পাঠানোর পর পেছনে অডিও লিংক তৈরি করে রাখি (সিলেক্টের সাথে সাথে গান)
-    for (const t of shown) {
-      if (!t.url && !t._audioPromise) {
-        const clean = t.title.split("|")[0].replace(/\([^)]*\)|\[[^\]]*\]/g, "").trim();
-        t._audioPromise = searchSaavn(clean || t.title)
-          .then((found) => (found.length ? found[0] : null))
-          .catch(() => null);
-      }
+  // ক্যাশে লিংক থাকলে সাথে সাথে পাঠাই; লিংক মরে গেলে নিচে নতুন করে খুঁজবে
+  const cached = songCache.get(cacheKey);
+  if (cached && Date.now() - cached.time < CACHE_TTL) {
+    try {
+      await sendSong(api, event, cached.track);
+      react(api, "✅", event.messageID);
+      return;
+    } catch (_) {
+      songCache.delete(cacheKey);
     }
-    global.client.handleReply.push({
-      name: module.exports.config.name,
-      messageID: info.messageID,
-      author: event.senderID,
-      tracks: shown,
-    });
-  };
-  try {
-    // এক ছবিতে সব রেজাল্ট (টেক্সট ছবির ভেতরেই)
-    let buffer = cached && cached.collage;
-    if (!buffer) {
-      buffer = await makeCollage(shown);
-      listCache.set(cacheKey, { tracks: shown, collage: buffer, time: Date.now() });
-      if (listCache.size > 50) listCache.delete(listCache.keys().next().value);
-    }
-    const { Readable } = require("stream");
-    const stream = Readable.from(buffer);
-    stream.path = "results.jpg";
-    api.sendMessage({ body: header, attachment: stream }, event.threadID, pushReply, event.messageID);
-  } catch (_) {
-    // canvas না থাকলে আগের মতো ফটো + টেক্সট আলাদা
-    const lines = shown.map((t, i) =>
-      `${i + 1}. ${t.title}${t.artist ? "\n    👤 " + t.artist : ""}${t.duration ? "  ⏱ " + fmtDuration(t.duration) : ""}${t.views ? "  👁 " + fmtViews(t.views) : ""}`
-    );
-    const thumbs = (await Promise.all(
-      shown.map(async (t, i) => {
-        if (!t.image) return null;
-        try {
-          const stream = await openStream(t.image);
-          stream.path = "cover" + (i + 1) + ".jpg";
-          stream.on("error", () => {});
-          return stream;
-        } catch (_) { return null; }
-      })
-    )).filter(Boolean);
-    const body = header + "\n\n" + lines.join("\n\n");
-    api.sendMessage(
-      thumbs.length ? { body, attachment: thumbs } : body,
-      event.threadID, pushReply, event.messageID
-    );
   }
-};
 
-module.exports.handleReply = async function ({ api, event, handleReply }) {
-  if (!creditOk()) return creditBlock(api, event);
-  if (String(event.senderID) !== String(handleReply.author)) return;
-  const choice = parseInt(String(event.body || "").trim(), 10);
-  const track = handleReply.tracks[choice - 1];
-  if (!track) {
-    return api.sendMessage("১ থেকে " + handleReply.tracks.length + "-এর মধ্যে নম্বর দাও।",
-      event.threadID, event.messageID);
-  }
-  try {
-    let toSend = track;
-    if (!toSend.url) {
-      // YouTube তালিকা থেকে বাছা গান: আগে Saavn-এ খুঁজি (দ্রুত), না পেলে YouTube mp3
-      const clean = track.title.split("|")[0].replace(/\([^)]*\)|\[[^\]]*\]/g, "").trim();
-      try {
-        const pre = track._audioPromise ? await track._audioPromise : null;
-        if (pre) toSend = pre;
-        else {
-          const found = await searchSaavn(clean || track.title);
-          if (found.length) toSend = found[0];
-        }
-      } catch (_) {}
-      if (!toSend.url && track.ytId) {
-        if (!diptoBase) {
-          const json = await getJson(
-            "https://raw.githubusercontent.com/Mostakim0978/D1PT0/refs/heads/main/baseApiUrl.json"
-          );
-          diptoBase = json.api;
-        }
-        const dl = await getJson(`${diptoBase}/ytDl3?link=${track.ytId}&format=mp3`, 20000);
-        if (!dl.downloadLink) throw new Error("no download link");
-        toSend = { ...track, url: dl.downloadLink };
-      }
-    }
-    await sendSong(api, event, toSend);
-    react(api, "✅", event.messageID);
-    try { api.unsendMessage(handleReply.messageID); } catch (_) {}
-  } catch (e) {
-    api.sendMessage("❌ গানটা পাঠাতে পারলাম না: " + String(e.message || e).slice(0, 120),
-      event.threadID, event.messageID);
-  }
+  // দ্রুত ২টা API একসাথে চালাই — যেটা আগে গান দেয় সেটাই পাঠাই,
+  // একটা fail হলে পরেরটা দিয়ে পাঠাই (ব্যবহারকারী এরর দেখে না)
+  const sentFast = await trySources(api, event, [searchSaavn(query), searchYouTubeDelayed(query)]);
+  if (sentFast) return finish(api, event, cacheKey, sentFast);
+
+  // দ্রুত দুটোই fail — এবার JUWEL নিজের API দিয়ে চেষ্টা
+  const sentJuwel = await trySources(api, event, [searchJuwel(query)]);
+  if (sentJuwel) return finish(api, event, cacheKey, sentJuwel);
+
+  // সব API fail — notice
+  react(api, "❌", event.messageID);
+  return api.sendMessage(
+    "⚠️ API ERROR ⚠️\n" +
+      "❌ “" + query + "” গানটা এখন পাঠানো যাচ্ছে না, সব API fail করেছে।\n" +
+      "📞 Please Call JUWEL BOSS 👑\n" +
+      "━━━━━━━━━━━━━━\n👑 Credits: " + CREDITS,
+    event.threadID,
+    event.messageID
+  );
 };
