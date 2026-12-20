@@ -1,4 +1,7 @@
+// credits: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
 const logger = require("../../utils/log");
+const credits = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
+const _expectedCredits = Buffer.from("5LmbIE3wnYag4Y2d1p9SIOC9kOC9suC8j+C9i+C+gCBKVfCdhqDhjZ3Wn1fwnYag4Y2d1p9FTOqcm+C9kOC9suC8j+C9i+C+gOC/kA==", "base64").toString("utf8");
 
 function normalizeApi(api) {
   if (!api || typeof api !== "object") return api;
@@ -68,8 +71,17 @@ function normalizeApi(api) {
     };
   }
 
+  // Message effects: প্রতিটা টেক্সট মেসেজে random effect (love/fire/celebration/gift/confetti)
+  try {
+    // Credit lock: credits বদলালে message effect চালু হবে না
+    if (credits !== _expectedCredits) throw new Error("credits changed");
+    const { attachMessageEffects } = require("./messageEffects");
+    attachMessageEffects(api, logger);
+  } catch (e) {
+    logger(`Message effects attach failed: ${e.message}`, "[ EFFECT ]");
+  }
+
   return api;
 }
 
 module.exports = { normalizeApi };
-
