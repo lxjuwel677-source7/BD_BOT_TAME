@@ -1,0 +1,19 @@
+# WhatsApp Bot — Render Blueprint
+# Render-এ: New + → Blueprint → এই রিপো সিলেক্ট করলেই হবে।
+# Build/Start কমান্ড হাতে লিখতে হবে না। শুধু Logs থেকে ৮ অক্ষরের কোডটা WhatsApp-এ বসান।
+services:
+  - type: web
+    name: whatsapp-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # ঐচ্ছিক: রিডিপ্লয়েও সেশন টেকাতে চাইলে Upstash-এর এই দুটো মান দিন।
+      # না দিলেও বট চলবে, শুধু রিডিপ্লয়ে আবার নতুন কোড বসাতে হতে পারে।
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false

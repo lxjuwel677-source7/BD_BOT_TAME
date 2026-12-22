@@ -1,444 +1,139 @@
-<!-- ═══════════════ NEW VIDEO: HOW TO CREATE & RUN MESSENGER BOT ═══════════════ -->
-<p align="center">
-  <a href="https://youtu.be/GFmo9oLn6sI?si=_ndcquh-INs14CVo">
-    <img src="assets/bot-create-thumbnail.png" alt="কিভাবে Messenger Bot বানাবেন ও রান দিবেন? GitHub + Railway + Facebook" width="100%"/>
-  </a>
-</p>
+<p align="center"><img src="assets/juwel-photo-float.svg" alt="MR JUWEL" width="320"/></p>
 
-<p align="center"><b>▶️ ছবিতে ক্লিক করে YouTube টিউটোরিয়াল দেখুন — কিভাবে Messenger Bot বানাবেন ও রান দিবেন</b><br/>Click the image above to watch the step-by-step tutorial on YouTube.</p>
+<h1 align="center">🤖 WHATSAPP CHAT BOT</h1>
 
-<p align="center">
-  <a href="https://www.youtube.com/@BdBotTeam"><img alt="BD Bot Tame YouTube Channel" src="https://img.shields.io/badge/YouTube-BD_Bot_Team-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
-</p>
+<p align="center"><b>Credit : 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐</b></p>
 
 ---
 
-<!-- ═══════════════ AUTO COOKIE + AUTO LOGIN ═══════════════ -->
-<p align="center">
-  <img src="assets/auto-cookie-banner.svg" alt="RIYA CHAT BOT — Auto Cookie — Auto Facebook Login" width="85%"/>
-</p>
-
-<h1 align="center">🍪 AUTO COOKIE &amp; AUTO LOGIN</h1>
+## 🎬 কীভাবে WhatsApp বট বানাবেন? আগে YouTube-এ ভিডিও দেখে নিন
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=20&duration=2600&pause=800&color=FFD200&center=true&vCenter=true&width=820&lines=%F0%9F%8D%AA+Auto+Cookie+%E2%80%94+Session+Always+Fresh;%F0%9F%94%90+Auto+Facebook+Login+When+Logged+Out;%F0%9F%9B%A1%EF%B8%8F+Cookie+Guardian+%E2%80%94+Zero+Downtime" />
+  <a href="https://youtu.be/GFmo9oLn6sI"><img src="assets/tutorial-thumbnail.png" alt="কিভাবে WhatsApp Bot বানাবেন?" width="85%"/></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/🍪_AUTO_COOKIE-ENABLED-ffb300?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🔐_AUTO_LOGIN-READY-00e676?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🛡️_COOKIE-GUARDIAN-7c4dff?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/♻️_AUTO-REFRESH-00b2ff?style=for-the-badge"/>
-</p>
-
-<table align="center">
-<tr>
-<td align="center" width="33%">
-
-### 🍪 Auto Cookie
-ব্রাউজার থেকে ফেসবুক. কুকি নিজে নিয়ে `appstate.json` সবসময় নতুন রাখে।
-
-</td>
-<td align="center" width="33%">
-
-### 🔐 Auto Login
-আইডি লগআউট হলে ইমেইল/নম্বর ও পাসওয়ার্ড দিয়ে নিজে লগইন করে নতুন কুকি নেয়।
-
-</td>
-<td align="center" width="33%">
-
-### ♻️ Self Recovery
-বটের লগে সেশন মরলে সাথে সাথে কুকি রিফ্রেশ, দরকারে বট রিস্টার্ট।
-
-</td>
-</tr>
-</table>
-
-<h2 align="center">⚙️ কীভাবে চালু করবেন</h2>
-
-<h3 align="center">📂 <code>config.json</code> ফাইল খুলুন → <code>PREFIX</code>-এর ঠিক নিচে</h3>
-
-<h3 align="center">👇 এই ঘরগুলোতে আপনার <b>নম্বর / জিমেইল</b> আর <b>পাসওয়ার্ড</b> দিন 👇</h3>
-
-```json
-"PREFIX": ".",
-"usePrefix": true,
-"FB_EMAIL": "এখানে নম্বর অথবা জিমেইল দিন",
-"FB_PASSWORD": "এখানে পাসওয়ার্ড দিন",
-```
-
-<h2 align="center">📂 <code>appstate.json</code> ফাঁকা রাখুন</h2>
-
-<h3 align="center">ফাইলের ভেতরে শুধু এটুকু লিখে রাখুন 👇</h3>
-
-```json
-[]
-```
-
-<h2 align="center">✅ ব্যস, এতটুকুই!</h2>
-
-<h3 align="center">বট নিজে আইডি লগইন করে কুকি নিয়ে নেবে — অটো কুকি হয়ে যাবে।<br/>
-<code>appstate.json</code>-এ আর কুকি অ্যাড করা লাগবে না।</h3>
+<p align="center"><b>▶️ থাম্বনেইলে ক্লিক করে YouTube-এ দেখুন</b></p>
 
 ---
 
-<!-- ═══════════════ HEADER WAVE ═══════════════ -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,14,18,24&height=240&section=header&text=RIYA%20CHAT%20BOT&fontSize=62&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Ultra%20Premium%20Messenger%20Automation%20System&descSize=20&descAlignY=58" width="100%"/>
-</p>
+## 🚀 কীভাবে চালাবেন
 
-<!-- ═══════════════ LOGO: Mirai + Goat + JUWEL / MR JUWEL BOT ═══════════════ -->
-<p align="center">
-  <img src="assets/juwel-logo.svg" alt="Mirai + Goat — JUWEL — MR JUWEL BOT" width="640"/>
-</p>
+1. `bot-number.json` ফাইলে আপনার বট নাম্বার বসান (কান্ট্রি কোডসহ, `+` ছাড়া)।
+2. `config.json`-এ `ADMINBOT` আর `DEVELOPER`-এ আপনার নাম্বার দিন।
+3. প্রজেক্ট Railway বা Render-এ রান দিন।
+4. **Logs** খুলুন — **গোলাপি বর্ডারের ভেতরে ৮ অক্ষরের কোড** আসবে।
+5. WhatsApp খুলুন → **Linked devices** → **Link with phone number instead** → কোডটা বসান।
 
-<h1 align="center">𝚁𝙸𝚈𝙰</h1>
-<h3 align="center">⚡ Ultra Premium Messenger Automation System</h3>
+> ⏱️ কোড বসাতে হবে **২ মিনিটের মধ্যে**। সময় শেষ হলে নতুন কোড আসবে।
 
-<!-- HERO ANIMATION -->
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=26&duration=2500&pause=900&color=00E5FF&center=true&vCenter=true&width=820&lines=%F0%9F%A4%96+Welcome+To+RIYA+CHAT+BOT;%F0%9F%90%90+Mirai+%2B+GoatBot+%E2%80%94+Both+Work+Together;%E2%9A%A1+270%2B+Commands+%7C+No+Prefix+%7C+Inbox+Ready;%F0%9F%9B%A1%EF%B8%8F+Fast+%7C+Smart+%7C+Secure+%7C+Stable" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/🤖_MIRAI-SUPPORTED-ff4d4d?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🐐_GOATBOT-SUPPORTED-ffaa00?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🔀_HYBRID-MODE-a855f7?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/⚡_NO_PREFIX-READY-00e676?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/📥_INBOX-ENABLED-00b2ff?style=for-the-badge"/>
-</p>
-
-> ## 🤖🐐 Mirai-Goat-Mix
-> এই ফর্কে **Mirai** ও **GoatBot** দুই ধরনের কমান্ড/ইভেন্টই চলে — `Script/commands` ও `Script/events` এ যেকোনো একটার কোড রাখলেই কাজ করবে।
->
-> This fork runs **both Mirai and GoatBot** commands/events — drop either style into `Script/commands` or `Script/events`.
->
-> 📖 Details: **[GOAT_COMPAT.md](GOAT_COMPAT.md)** · Start with `npm install` then `npm start`.
+কানেক্ট হলেই বট চালু। 🎉
 
 ---
 
-<!-- BANNER -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="60%"/>
-</p>
-<p align="center">
-  <img src="assets/juwel-photo-float.svg" width="100%" />
-</p>
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=20,11,6&height=6&section=header" width="60%"/>
-</p>
+## 💾 রিডিপ্লয়ে সেশন টেকানো (প্রতিবার নতুন কোড লাগবে না) — ফ্রি Upstash Redis
 
-<!-- VISITOR -->
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=MR-JUWEL-CHAT-BOT2026&label=VISITORS&color=ff00cc&style=for-the-badge" />
-</p>
+ডিস্কহীন হোস্টে (Render ফ্রি) প্রতি ডিপ্লয়ে সেশন মুছে যায় → প্রতিবার নতুন কোড, আর ফোনের **Linked devices**-এ একটা করে ডিভাইস জমে। সীমা পূর্ণ হলে WhatsApp আর লিংক নেয় না। এটা ঠেকাতে সেশন Redis-এ রাখা হয়:
+
+1. https://upstash.com → ফ্রি অ্যাকাউন্ট → **Create Database (Redis)**
+2. **REST API** ট্যাব থেকে `UPSTASH_REDIS_REST_URL` ও `UPSTASH_REDIS_REST_TOKEN` কপি করুন
+3. Render → Environment-এ এই দুটো দিন (অথবা `bot-number.json`-এ — শুধু প্রাইভেট রিপোতে)
+
+একবার লিংক হলে পরের ডিপ্লয়ে বট নিজেই আগের সেশনে ফিরে আসে। (Railway Volume/Render Disk থাকলে এটা লাগবে না।)
 
 ---
 
-<!-- ═══════════════ RENDER AUTO KEEP-ALIVE ═══════════════ -->
-<p align="center">
-  <img src="assets/render-keepalive-banner.svg" alt="RIYA CHAT BOT — Render Auto Keep-Alive — No UptimeRobot Needed" width="85%"/>
-</p>
+## 🛑 বট অফ হলে রানও অফ (পুরনো রান আর বেঁচে থাকবে না)
 
-<h1 align="center">🚫 Render-এ রান দিলে আপটাইম অ্যাড করা লাগবে না</h1>
+আগে বট বন্ধ হলে বা রিডিপ্লয় দিলে পুরনো রান বেঁচে থাকত, আর নতুন রানে কোড বসালে দুই রান একই সেশন নিয়ে টানাটানি করত (already linked / লগআউট)। এখন:
 
-<h2 align="center">✅ শুধু Deploy করুন — বট নিজেই সারাক্ষণ জেগে থাকবে</h2>
+- WhatsApp **৫ মিনিট** (`WA_OFFLINE_SHUTDOWN_MIN`) অফলাইন থাকলে পুরো রান নিজে বন্ধ হয়।
+- অন্য রান সেশন নিয়ে নিলে (code 440) পুরনো রান **৩০ সেকেন্ড** পর নিজে বন্ধ হয়, আর ঢোকার চেষ্টা করে না।
+- হোস্ট বন্ধ করার সময় (SIGTERM) সকেট সাথে সাথে ছেড়ে দেয়।
+- কখনো লিংক না হওয়া রান **১০ মিনিট** (`PAIR_WAIT_SHUTDOWN_MIN`) পর নিজে বন্ধ হয়। ভুলে যাওয়া পুরনো রান নতুন কোড চেয়ে চেয়ে আপনার সামনের কোড বাতিল করতে পারে না।
 
----
+**কিছু সেট করা লাগবে না** — সব ডিফল্ট `bot-number.json`-এ বসানো আছে (`OFFLINE_SHUTDOWN_MIN`, `REPLACED_ACTION`, `REPLACED_SHUTDOWN_SEC`)। আগের রান নিষ্ক্রিয়/বন্ধ হয়ে যায়, তাই নতুন রানে কোড বসালে আর "already linked" হয় না।
 
-<!-- ═══════════════ TELEGRAM START/STOP NOTICE ═══════════════ -->
-<p align="center">
-  <img src="assets/telegram-alert-banner.svg" alt="RIYA — Bot Start / Stop Notice on Telegram" width="85%"/>
-</p>
+- Railway-তে প্রসেস exit করে (`railway.json`-এ `ON_FAILURE`, তাই আর রিস্টার্ট হয় না)।
+- Render-এ প্রসেস exit করলে Render নিজে আবার চালু করে, তাই সেখানে রান "স্ট্যান্ডবাই" হয় — WhatsApp-এ আর ঢোকে না, সেলফ-পিংও বন্ধ। নতুন রান/ডিপ্লয় দিলে এটা বদলে যায়।
+- *ঐচ্ছিক:* Render-এও পুরোপুরি Suspend চাইলে ENV-এ `RENDER_API_KEY` (Railway-তে `RAILWAY_API_TOKEN`) দিন।
 
-<h1 align="center">📡 TELEGRAM START / STOP NOTICE</h1>
+ENV দিয়েও বদলানো যায়: `WA_OFFLINE_SHUTDOWN_MIN` (০ = বন্ধ), `WA_REPLACED_ACTION=retry`, `WA_REPLACED_SHUTDOWN_SEC`।
 
-<p align="center">
-  <img src="https://img.shields.io/badge/🟢_BOT_START-NOTICE-00e676?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🔴_BOT_STOP-NOTICE-ff4d4d?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🔒_ID_LOCK-ALERT-7c4dff?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/✈️_TELEGRAM-READY-26A5E4?style=for-the-badge"/>
-</p>
-
-<p align="center"><b>RIYA</b> — বট চালু/বন্ধ হলে, ফেসবুক আইডি লক বা লগআউট হলে সাথে সাথে আপনার <b>Telegram</b>-এ নোটিশ যায়।</p>
-
-| নোটিশ | কখন যায় |
-|:---|:---|
-| 🟢 **STARTED** | বট লগইন করে চালু হলে |
-| 🔴 **STOPPED** | বট বন্ধ/ক্র্যাশ হলে (কারণ ও কতক্ষণ চালু ছিল সহ) |
-| 🚨 **ALERT** | আইডি লক/সেশন সমস্যা ধরা পড়লে |
-| ✅ **BACK ONLINE** | সমস্যা মিটে বট ঠিকভাবে চললে |
-
-<h2 align="center">⚙️ কীভাবে চালু করবেন</h2>
-
-<h3 align="center">📂 <code>config.json</code> ফাইল খুলুন → একদম নিচে <code>JUWEL_ALERT</code> অংশে</h3>
-
-<h3 align="center">👇 এই দুই জায়গায় <b>বট ফাদারের টোকেন</b> আর <b>আপনার ইউজার আইডি (Chat ID)</b> দিন 👇</h3>
-
-```json
-"JUWEL_ALERT": {
-    "TG_TOKEN": "এখানে বট ফাদারের টোকেন দিন",
-    "TG_CHAT": "এখানে আপনার টেলিগ্রাম ইউজার আইডি (Chat ID) দিন"
-}
-```
-
-<h3 align="center">🤖 টোকেন কোথায় পাবেন? — Telegram-এ <b>@BotFather</b> থেকে বট বানালেই টোকেন দেবে</h3>
-<h3 align="center">🆔 ইউজার আইডি কোথায় পাবেন? — নিজের বটকে একবার <code>/start</code> দিন, তারপর <b>@userinfobot</b> থেকে আপনার আইডি নিন</h3>
-
-<h2 align="center">✅ এরপর বট চালিয়ে <code>juwelalert test</code> দিন — Telegram-এ টেস্ট নোটিশ আসবে</h2>
-
-> ⚠️ **নিরাপত্তা:** টোকেন কখনো পাবলিক GitHub-এ কমিট করবেন না। রিপো প্রাইভেট রাখুন, অথবা হোস্টের **Environment Variables**-এ `JUWEL_TG_TOKEN` ও `JUWEL_TG_CHAT` দিন।
+> 💡 রিডিপ্লয়ে সেশন না হারাতে Railway Volume / Render Disk যোগ করুন — তাহলে বারবার নতুন কোড লাগবে না।
 
 ---
 
-<h1 align="center">📞 ABOUT · CONTACT · ADMIN &amp; SUPPORT GROUP</h1>
+## 📞 যোগাযোগ ও সাপোর্ট
 
 <p align="center">
-  কোনো সাহায্য লাগলে নিচের বাটনে চাপ দিন — সোজা অ্যাডমিনের আইডিতে চলে যাবেন।<br/>
+  কোনো সাহায্য লাগলে নিচের বাটনে চাপ দিন।<br/>
   বিশেষ প্রয়োজন ছাড়া অ্যাডমিনকে বিরক্ত করবেন না। ধন্যবাদ! 🙏
 </p>
 
 <p align="center">
   <a href="https://wa.me/8801943488192?text=Assalamualaikum%20Admin%20Need%20Help%20Please"><img src="assets/whatsapp.svg" alt="WhatsApp" width="240"/></a>
+  <a href="https://chat.whatsapp.com/JyNk3HOYGZSA86zsj8nZUQ"><img src="assets/whatsapp-group.svg" alt="WhatsApp Support Group" width="240"/></a>
   <a href="https://t.me/mrjuwel2025"><img src="assets/telegram.svg" alt="Telegram" width="240"/></a>
   <a href="https://t.me/bdbotteam2"><img src="assets/telegram-group.svg" alt="Telegram Group" width="240"/></a>
-  <a href="https://fb.com/mrjuwel777"><img src="assets/facebook.svg" alt="Facebook" width="240"/></a>
 </p>
 <p align="center">
   <a href="mailto:mrjuwel315@gmail.com"><img src="assets/gmail.svg" alt="Gmail" width="240"/></a>
-  <a href="https://www.youtube.com/@BdBotTame"><img src="assets/youtube.svg" alt="YouTube" width="240"/></a>
   <a href="https://m.me/j/bUq30eov7FMa149R/?send_source=gc%3Acopy_invite_link_t"><img src="assets/messenger-group.svg" alt="Messenger Support Group" width="300"/></a>
 </p>
 
 ---
 
-
-<h1 align="center">⚡ QUICK START</h1>
-
-<h3 align="center">মাত্র ৩টা কমান্ডে বট চালু 👇</h3>
-
-```bash
-git clone https://github.com/BD-BOT-TEAM-444/MR-JUWEL.git
-cd MR-JUWEL
-npm install && npm start
-```
-
-> ⚠️ Node.js **22 বা তার বেশি** লাগবে। সবসময় `npm start` দিয়ে চালান।
-> রান করার আগে `config.json`-এ `FB_EMAIL`, `FB_PASSWORD` ও `ADMINBOT` / `DEVELOPER`-এ আপনার UID দিন।
+<p align="center"><b>Made with ❤️ by 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐</b></p>
 
 ---
 
-<h1 align="center">🚀 DEPLOY GUIDE</h1>
+## ✅ "already linked" সমস্যার ফিক্স (2026-12-21)
 
-<details>
-<summary><b>☁️ Render-এ Deploy</b> — ক্লিক করে দেখুন</summary>
+আগে যা হতো: প্রথমবার কোড বসালে বট চলত, কিন্তু বট বন্ধ/লগআউট/নাম্বার বদলের পর আবার রান দিলে নতুন কোড বসালে WhatsApp বলত **"already linked"**। কারণ, আগেরবারের অর্ধেক-লিংক হওয়া বা পুরনো নাম্বারের সেশন (`wa_session` ফোল্ডার / Redis) রয়ে যেত, আর নতুন কোড ওই পুরনো পরিচয়েই চাওয়া হতো।
 
-1. [render.com](https://render.com)-এ লগইন করে **New +** → **Web Service** চাপুন
-2. GitHub রিপো `BD-BOT-TEAM-444/MR-JUWEL` কানেক্ট করুন
-3. **Build Command:** `npm install`
-4. **Start Command:** `npm start`
-5. **Environment Variables**-এ দিন (দরকার হলে): `JUWEL_TG_TOKEN`, `JUWEL_TG_CHAT`
-6. **Create Web Service** চাপুন — বট নিজেই সারাক্ষণ জেগে থাকবে, UptimeRobot লাগবে না
+এখন যা হবে:
 
-</details>
+- **নাম্বার বদলালে** (`bot-number.json`-এ নতুন নাম্বার) পুরনো সেশন নিজে নিজে মুছে নতুন কোড আসবে।
+- **লগআউট হলে** সেশন লোকাল + Redis দুই জায়গা থেকেই মুছে যাবে, পরের রানে নতুন কোড কাজ করবে।
+- **কোড বসানোর আগেই বট বন্ধ হয়ে গেলে** পরের রানে সম্পূর্ণ নতুন সেশনে নতুন কোড আসবে (আগের কোডটা আর বসাবেন না, শুধু সর্বশেষ কোডটা বসান)।
+- অর্ধেক-লিংক সেশন আর Redis-এ সেভ হয় না, তাই মরা সেশন ফিরে আসতে পারে না।
 
-<details>
-<summary><b>🚆 Railway-তে Deploy</b></summary>
-
-1. [railway.app](https://railway.app)-এ লগইন করে **New Project** → **Deploy from GitHub repo** চাপুন
-2. রিপো `BD-BOT-TEAM-444/MR-JUWEL` সিলেক্ট করুন
-3. **Settings** → **Start Command:** `npm start`
-4. **Variables** ট্যাবে দরকারি Environment Variables দিন
-5. Deploy শেষ হলে **Logs** দেখে নিশ্চিত হন বট লগইন করেছে
-
-</details>
-
-<details>
-<summary><b>🟣 Heroku-তে Deploy</b></summary>
-
-1. নিচের **Deploy to Heroku** বাটনে চাপুন
-2. অ্যাপের নাম দিয়ে **Deploy app** চাপুন
-3. Deploy শেষ হলে **Resources** ট্যাবে `worker` বা `web` ডাইনো চালু করুন
-
-</details>
-
-<details>
-<summary><b>🐙 GitHub Actions-এ রান</b></summary>
-
-নিচের **DEPLOY_WORKFLOWS** অংশের কোড `.github/workflows/main.yml` ফাইলে রাখুন। বট প্রতি ৬ ঘণ্টায় নিজে আবার চালু হবে।
-
-</details>
+> ⚠️ একই বট **একসাথে দুই জায়গায়** (যেমন GitHub Actions + Render দুটোতেই) চালাবেন না। দুই রান একসাথে কোড চাইলে একটার কোড আরেকটা বাতিল করে দেয় — তখনও "already linked / couldn't link" আসে। পুরনো রান পুরোপুরি বন্ধ করে তারপর নতুন রান দিন।
+>
+> ⚠️ ফোনের **Linked devices**-এ পুরনো বট ডিভাইস জমে থাকলে সেগুলো মুছে দিন (সীমা পূর্ণ হলে নতুন লিংক নেয় না)।
+>
+> 🔐 `UPSTASH_REDIS_REST_TOKEN` কখনো পাবলিক রিপো/`bot-number.json`-এ বসাবেন না — Render/Railway-এর **Environment**-এ দিন। আগে টোকেন পাবলিক রিপোতে গিয়ে থাকলে Upstash থেকে টোকেনটা **reset/rotate** করে নিন।
 
 ---
 
-<h1 align="center">⚙️ CONFIG HIGHLIGHTS</h1>
+## 🔥 দিনের পর দিন চলা + অ্যাডমিন নোটিফাই (2026-12-21)
 
-| Option | মান | কাজ |
-|:---|:---:|:---|
-| `PREFIX` / `usePrefix` | `/` · `true` | কমান্ড প্রিফিক্স |
-| `allowInbox` | `true` | ইনবক্সে বট ব্যবহার |
-| `autoSent` | `true` | অটো মেসেজ সেন্ড |
-| `autoCreateDB` | `true` | নতুন গ্রুপ/ইউজারের ডাটাবেস অটো তৈরি |
-| `autoClean` | `true` | অটো ক্লিন |
-| `reactUnsend` | ❌ | এই রিয়েক্টে বটের মেসেজ আনসেন্ড |
-| `Login.autoRetryLogin` | `true` (max 100) | লগইন ফেইল হলে অটো রিট্রাই |
-| `FCAOption.autoReconnect` | `true` | কানেকশন ড্রপ হলে অটো রিকানেক্ট |
-| `DATABASE` | SQLite | `data.sqlite` — কোনো আলাদা DB সার্ভার লাগে না |
-| `ADMINBOT` / `DEVELOPER` | UID array | বট অ্যাডমিন ও ডেভেলপার |
+আগে বট ৫ মিনিট অফলাইন থাকলেই পুরো রান নিজে বন্ধ হয়ে যেত — তাই বট বেশিদিন চলত না। এখন:
 
-> 🔐 **নিরাপত্তা:** `appstate.json`, `PASSWORD`, `OTPKEY` কখনো পাবলিক রিপোতে কমিট করবেন না।
+- **অফলাইন হলেও রান বন্ধ হবে না** (`OFFLINE_SHUTDOWN_MIN: 0`) — নিজে নিজে রিকানেক্ট করে চলতেই থাকবে।
+- **Watchdog:** সংযোগ আটকে গেলে/মরে গেলে নিজে নিজে নতুন করে connect করে, হাতে রিস্টার্ট লাগে না।
+- **Keepalive:** Render/Railway দুটোতেই প্রতি ৪ মিনিটে নিজেকে পিং করে, যাতে হোস্ট ঘুম পাড়িয়ে না দেয়।
+- **কোড বসানোর সময় ৬০ মিনিট** (`PAIR_WAIT_SHUTDOWN_MIN: 60`) — তাড়াহুড়া নেই।
+- **অ্যাডমিন নোটিফাই:** বট চালু হলেই অ্যাডমিনের ইনবক্সে মেসেজ যাবে — বট নাম্বার, কয়টা গ্রুপে অ্যাড আছে, কমান্ড সংখ্যা, হোস্ট, সময়। অ্যাডমিন নাম্বার `config.json`-এর `ADMINBOT` থেকেই নেওয়া হয়, আলাদা কিছু সেট করা লাগবে না। বন্ধ করতে চাইলে `bot-number.json`-এ `"NOTIFY_ADMIN": false`।
 
----
+### শুধু কোড বসালেই হবে, আর কিছু না
 
-<h1 align="center">📊 GITHUB STATS</h1>
+1. Render/Railway-তে রান দিন।
+2. Logs-এ (বা `/pair` পেজে) ৮-অক্ষরের কোড আসবে।
+3. WhatsApp → Linked devices → Link with phone number instead → কোড বসান। ব্যাস।
 
-<p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/stargazers"><img src="https://img.shields.io/github/stars/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=ffd200" alt="Stars"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/network/members"><img src="https://img.shields.io/github/forks/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=00c6ff" alt="Forks"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/watchers"><img src="https://img.shields.io/github/watchers/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=a855f7" alt="Watchers"/></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/issues"><img src="https://img.shields.io/github/issues/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ff4d4d" alt="Issues"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/pulls"><img src="https://img.shields.io/github/issues-pr/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ffaa00" alt="Pull Requests"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/graphs/contributors"><img src="https://img.shields.io/github/contributors/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00e676" alt="Contributors"/></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/commits/main"><img src="https://img.shields.io/github/commit-activity/m/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00b2ff" alt="Commit Activity"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/commits/main"><img src="https://img.shields.io/github/last-commit/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ff00cc" alt="Last Commit"/></a>
-  <img src="https://img.shields.io/github/repo-size/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=7c4dff" alt="Repo Size"/>
-  <img src="https://img.shields.io/github/languages/top/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=f7df1e" alt="Top Language"/>
-  <img src="https://img.shields.io/github/languages/count/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00ffa3" alt="Languages"/>
-</p>
-
-<p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=BD-BOT-TEAM-444&repo=MR-JUWEL&theme=tokyonight&hide_border=true"/>
-  </a>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=BD-BOT-TEAM-444&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" height="165"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=BD-BOT-TEAM-444&layout=compact&theme=tokyonight&hide_border=true" height="165"/>
-</p>
+> ⚠️ সতর্কতা: Render ফ্রি-তে **রিডিপ্লয়/রিস্টার্ট দিলে** সেশন মুছে যেতে পারে (স্থায়ী ডিস্ক নেই), তখন আবার কোড বসাতে হবে। একবার চালু করে **বন্ধ/রিডিপ্লয় না দিলে** দিনের পর দিন চলবে। রিডিপ্লয়েও কোড না চাইলে একবারই Upstash Redis-এর দুটো ENV বসিয়ে দিন (উপরে দেখুন) অথবা Railway Volume যোগ করুন।
 
 ---
 
-<h1 align="center">🌟 STAR HISTORY</h1>
+## 🔀 Messenger বটের Script এখন WhatsApp-এ (2026-12-21)
 
-<p align="center">
-  <a href="https://star-history.com/#BD-BOT-TEAM-444/MR-JUWEL&Date">
-    <img src="https://api.star-history.com/svg?repos=BD-BOT-TEAM-444/MR-JUWEL&type=Date" alt="Star History Chart" width="85%"/>
-  </a>
-</p>
+এই সংস্করণে WhatsApp বটের পুরনো `Script/` ফোল্ডার সরিয়ে **BD-BOT-TEAM (Messenger) বটের `Script/`** বসানো হয়েছে:
 
----
+- **135টা command + 8টা event** — Messenger বটে যা যা ছিল, সবই এখন WhatsApp-এ চলবে।
+- WhatsApp-এর আগের বাড়তি commandগুলো আর নেই (শুধু Messenger-এর সেটটাই আছে)।
+- `config.json` আর `bot-number.json` WhatsApp-এরটাই রাখা হয়েছে, তাই অ্যাডমিন নোটিফাই/নাম্বার আগের মতোই কাজ করবে।
+- Messenger-এর পুরনো ডাটা (thread count, fishing data) পরিষ্কার করে দেওয়া হয়েছে, ফন্ট/ছবি রাখা হয়েছে।
+- `jimp` প্যাকেজ যোগ করা হয়েছে (edit/lv কমান্ডের জন্য লাগত, আগে ছিল না)।
 
-<h1 align="center">🤝 CONTRIBUTORS</h1>
-
-<p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=BD-BOT-TEAM-444/MR-JUWEL" alt="Contributors"/>
-  </a>
-</p>
-
----
-
-<h1 align="center">⚡ LIVE DEPLOY</h1>
-
-<p align="center">
-  <a href="https://heroku.com/deploy?template=https://github.com/BD-BOT-TEAM-444/MR-JUWEL"><img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku"/></a>
-  <a href="https://render.com"><img src="https://img.shields.io/badge/Deploy%20On-Render-4353ff?style=for-the-badge&logo=render&logoColor=white" alt="Render"/></a>
-  <a href="https://railway.app"><img src="https://img.shields.io/badge/Deploy%20On-Railway-a855f7?style=for-the-badge&logo=railway&logoColor=white" alt="Railway"/></a>
-</p>
-
-<details>
-<summary><b>❖ DEPLOY_WORKFLOWS ❖</b> — GitHub Actions (<code>.github/workflows/main.yml</code> · Node 22)</summary>
-
-```yaml
-name: Run Bot
-
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: "0 */6 * * *"   # প্রতি ৬ ঘণ্টায় বট নিজে আবার চালু হবে
-
-concurrency:
-  group: run-bot
-  cancel-in-progress: true
-
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    timeout-minutes: 350   # GitHub এক জবে সর্বোচ্চ ৬ ঘণ্টা দেয়
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Start bot
-        run: npm start
-```
-
-</details>
-
----
-
-<h1 align="center">👤 ABOUT ADMIN</h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=22&duration=2500&pause=700&color=FF00CC&center=true&vCenter=true&width=640&lines=JUWEL;Sigma+Boy+%F0%9F%98%8E;Attitude+King+%F0%9F%91%91" alt="Admin"/>
-</p>
-
-```text
-╔════════════════════════════════════════════╗
-║      ✦  A D M I N   P R O F I L E  ✦       ║
-╠════════════════════════════════════════════╣
-║ ❖ NAME         ➤  Juwel                    ║
-║ ❖ BOT NAME     ➤  RIYA                     ║
-║ ❖ BIRTHDAY     ➤  24 April                 ║
-║ ❖ AGE          ➤  22 Years                 ║
-║ ❖ HEIGHT       ➤  5.5 ft                   ║
-║ ❖ ADDRESS      ➤  Rangpur City             ║
-║ ❖ WORK         ➤  Construction             ║
-║ ❖ RELATIONSHIP ➤  Single                   ║
-║ ❖ STYLE        ➤  Sigma Boy                ║
-║ ❖ ATTITUDE     ➤  King                     ║
-║ ❖ INTEREST     ➤  Free Fire Lover          ║
-║ ❖              ➤  Hacking Lover            ║
-╠════════════════════════════════════════════╣
-║          Stay Sigma  •  Stay King          ║
-╚════════════════════════════════════════════╝
-```
-
----
-
-<p align="center">
-  <img src="assets/thank-you.svg" alt="Thank You For Using My Fork" width="100%"/>
-</p>
-
-<h2 align="center">💖 আমার ফর্ক ব্যবহার করার জন্য  ধন্যবাদ! 💖</h2>
-
-
-<p align="center">
-  ⭐ <b>Please don't forget to give a star after forking! It really helps!</b>
-</p>
-
-<p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL"><img src="https://img.icons8.com/fluency/48/000000/github.png" alt="GitHub"></a>
-</p>
-
-<p align="center"><b>I hope you enjoy my fork! Thank you for supporting the cyber chat bot community! 🫶</b></p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,14,18,24&height=120&section=footer" width="100%"/>
-</p>
+> কিছু command Facebook-এর নিজস্ব ফিচার ব্যবহার করে (যেমন thread color/emoji, nickname) — WhatsApp-এ সেগুলো নেই, ওই অংশগুলো বট ভদ্রভাবে এড়িয়ে যাবে, বট বন্ধ হবে না।

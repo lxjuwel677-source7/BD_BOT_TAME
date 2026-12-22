@@ -1,0 +1,35 @@
+node_modules/
+nodemodules/
+
+appstate.json
+appstate*.json
+appstate*.json.*
+appstate.json.bak
+appstate.json.tmp
+*.appstate.json
+mrjuwelFcaConfig.json
+config.json.temp
+config.temp
+.env
+.env.*
+
+.bot.pid
+*.log
+npm-debug.log*
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+status.json
+status.json.tmp
+logs/
+
+# WhatsApp
+wa_session/
+.pair-state.json
+juwelalert.latch.json
+juwelalert.run.json
+# নিজের নাম্বার/টোকেন যেন পাবলিক রিপোতে না যায় (আগে থেকে tracked থাকলে: git rm --cached bot-number.json)
+bot-number.json
